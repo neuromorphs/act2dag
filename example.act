@@ -1,0 +1,11 @@
+// Small self-contained input for act_seq_dag.py.
+// The `;` between the two receives is SPURIOUS (different channels, disjoint
+// targets); the final send is necessarily after both receives.
+defproc example (chan?(int) A; chan?(int) B; chan!(int) O) {
+  int x, y;
+  chp {
+    A?x;
+    B?y;
+    O!(x+y)
+  }
+}

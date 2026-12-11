@@ -2095,7 +2095,7 @@ def _candidate_stdlib_roots():
     roots = []
     # 1. the offline mirror that ships with this workspace (the ACT_GUIDE
     #    reference tree).  Try several relative locations so the tool works
-    #    whether invoked from /workspace, the script's own dir, or a subdir.
+    #    whether invoked from the repo root, the script's own dir, or a subdir.
     here = os.path.dirname(os.path.abspath(__file__))
     for base in (here, os.path.dirname(here), os.getcwd()):
         for cand in (
